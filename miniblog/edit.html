@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование статьи - Мини-блог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Мини-блог</a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="profile.html">Профиль</a>
+                <a href="#" id="logout-btn">Выход</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <a href="profile.html" class="back-link">← К профилю</a>
+        <div class="form-container">
+            <h1>Редактирование статьи</h1>
+            <div id="message"></div>
+            <form id="edit-form">
+                <div class="form-group">
+                    <label for="title">Название статьи</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="content">Текст статьи</label>
+                    <textarea id="content" name="content" required></textarea>
+                </div>
+                <button type="submit" class="btn">Сохранить</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // HTML Response Encode
+        function htmlEncode(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+            return String(text).replace(/[&<>"']/g, char => map[char]);
+        }
+
+        // Получить ID статьи из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get('id');
+
+        // Проверка авторизации
+        async function checkAuth() {
+            const response = await fetch('api/articles.php?action=check');
+            const data = await response.json();
+            if (!data.authenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            // Загрузить статью для редактирования
+            await loadArticle();
+        }
+
+        // Выход
+        document.getElementById('logout-btn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            await fetch('api/auth.php?action=logout');
+            window.location.href = 'index.html';
+        });
+
+        // Загрузка статьи
+        async function loadArticle() {
+            if (!articleId) {
+                document.getElementById('message').innerHTML = '<p class="error">ID статьи не указан</p>';
+                return;
+            }
+            
+            const response = await fetch(`api/articles.php?id=${articleId}`);
+            if (!response.ok) {
+                document.getElementById('message').innerHTML = '<p class="error">Статья не найдена</p>';
+                return;
+            }
+            
+            const article = await response.json();
+            document.getElementById('title').value = article.title;
+            document.getElementById('content').value = article.content;
+        }
+
+        // Сохранение изменений
+        document.getElementById('edit-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const content = document.getElementById('content').value;
+            const messageDiv = document.getElementById('message');
+            
+            try {
+                const response = await fetch(`api/articles.php?id=${articleId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, content })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    messageDiv.innerHTML = '<p class="success">Статья успешно обновлена!</p>';
+                    setTimeout(() => window.location.href = 'profile.html', 1500);
+                } else {
+                    messageDiv.innerHTML = `<p class="error">${htmlEncode(data.error)}</p>`;
+                }
+            } catch (err) {
+                messageDiv.innerHTML = `<p class="error">Ошибка соединения с сервером</p>`;
+            }
+        });
+
+        checkAuth();
+    </script>
+</body>
+</html>

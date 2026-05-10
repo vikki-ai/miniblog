@@ -1,0 +1,553 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+
+    /* защита от длинных слов */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* Все элементы не выходят за экран */
+img,
+video,
+iframe,
+table,
+pre,
+code,
+input,
+textarea,
+button {
+    max-width: 100%;
+}
+
+/* Изображения */
+img {
+    display: block;
+    height: auto;
+}
+
+/* Хедер */
+header {
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+header nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+    text-decoration: none;
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s;
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.nav-links a:hover {
+    color: #3498db;
+}
+
+/* Основной контент */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    min-height: calc(100vh - 150px);
+
+    width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+a,
+span,
+div {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+}
+
+/* Карточки статей */
+.articles-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.article-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    width: 100%;
+    overflow: hidden;
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.article-card h2 {
+    margin-bottom: 0.5rem;
+}
+
+.article-card h2 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.article-card h2 a:hover {
+    color: #3498db;
+}
+
+.author,
+.date {
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Формы */
+.form-container {
+    max-width: 500px;
+    width: 100%;
+
+    margin: 2rem auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    overflow: hidden;
+}
+
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.form-group textarea {
+    min-height: 200px;
+    resize: vertical;
+
+    white-space: pre-wrap;
+}
+
+.btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #2980b9;
+}
+
+.btn-secondary {
+    background: #95a5a6;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.btn-danger {
+    background: #e74c3c;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.error {
+    color: #e74c3c;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: #fadbd8;
+    border-radius: 4px;
+
+    overflow-wrap: break-word;
+}
+
+.success {
+    color: #27ae60;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: #d5f4e6;
+    border-radius: 4px;
+
+    overflow-wrap: break-word;
+}
+
+.switch-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.switch-link a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+/* Страница статьи */
+.article-full {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow: hidden;
+}
+
+.article-full h1 {
+    margin-bottom: 1rem;
+}
+
+.article-meta {
+    color: #777;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+
+    overflow-wrap: break-word;
+}
+
+.article-content {
+    line-height: 1.8;
+    white-space: pre-wrap;
+
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+
+    hyphens: auto;
+
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Профиль */
+.profile-header {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    margin-bottom: 1.5rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+
+.profile-header h2 {
+    color: #2c3e50;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.profile-actions a,
+.profile-actions button {
+    padding: 0.5rem 1rem;
+    background: #3498db;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.profile-actions .btn-danger {
+    background: #e74c3c;
+}
+
+.user-articles {
+    display: grid;
+    gap: 1rem;
+}
+
+.user-article-item {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    flex-wrap: wrap;
+
+    overflow: hidden;
+}
+
+.user-article-item h3 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.user-article-item h3 a:hover {
+    color: #3498db;
+}
+
+.article-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.article-actions a,
+.article-actions button {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.article-actions .edit-btn {
+    background: #f39c12;
+    color: #fff;
+    border: none;
+}
+
+.article-actions .delete-btn {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+}
+
+/* Футер */
+footer {
+    background: #2c3e50;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+
+    overflow-wrap: break-word;
+}
+
+/* Загрузка */
+.loading {
+    text-align: center;
+    color: #777;
+    padding: 2rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #3498db;
+    text-decoration: none;
+}
+
+/* Длинные ссылки */
+a {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* ========================= */
+/* АДАПТАЦИЯ */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    main {
+        margin: 1rem auto;
+    }
+
+    header nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .user-article-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .article-actions {
+        width: 100%;
+    }
+
+    .article-actions a,
+    .article-actions button {
+        flex: 1;
+        text-align: center;
+    }
+
+    .form-container {
+        padding: 1.5rem;
+    }
+
+    .article-full {
+        padding: 1.5rem;
+    }
+
+    .article-card {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .form-container,
+    .article-full,
+    .article-card,
+    .profile-header,
+    .user-article-item {
+        padding: 1rem;
+    }
+
+    .btn,
+    .profile-actions a,
+    .profile-actions button {
+        width: 100%;
+    }
+
+    .profile-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+}

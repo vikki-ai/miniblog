@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Мини-блог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Мини-блог</a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="#" id="logout-btn">Выход</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="profile-header">
+            <h2 id="username">Загрузка...</h2>
+            <div class="profile-actions">
+                <a href="create.html" class="btn">+ Новая статья</a>
+            </div>
+        </div>
+
+        <h3>Мои статьи</h3>
+        <div id="user-articles" class="user-articles">
+            <p class="loading">Загрузка...</p>
+        </div>
+    </main>
+
+    <script>
+        // HTML Response Encode
+        function htmlEncode(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+            return String(text).replace(/[&<>"']/g, char => map[char]);
+        }
+
+        // Проверка авторизации
+        async function checkAuth() {
+            const response = await fetch('api/articles.php?action=check');
+            const data = await response.json();
+            
+            if (!data.authenticated) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            document.getElementById('username').textContent = `Пользователь: ${data.username}`;
+        }
+
+        // Выход
+        document.getElementById('logout-btn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            await fetch('api/auth.php?action=logout');
+            window.location.href = 'index.html';
+        });
+
+        // Загрузка статей пользователя
+        async function loadUserArticles() {
+            const response = await fetch('api/articles.php?action=my');
+            const data = await response.json();
+            
+            const container = document.getElementById('user-articles');
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<p>У вас пока нет статей. Создайте первую!</p>';
+                return;
+            }
+            
+            container.innerHTML = data.map(article => `
+                <div class="user-article-item">
+                    <h3><a href="article.html?id=${article.id}">${htmlEncode(article.title)}</a></h3>
+                    <div class="article-actions">
+                        <a href="edit.html?id=${article.id}" class="edit-btn">Редактировать</a>
+                        <button class="delete-btn" onclick="deleteArticle(${article.id})">Удалить</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Удаление статьи
+        async function deleteArticle(id) {
+            if (!confirm('Вы уверены, что хотите удалить эту статью?')) return;
+            
+            const response = await fetch(`api/articles.php?id=${id}`, {
+                method: 'DELETE'
+            });
+            const data = await response.json();
+            
+            if (response.ok) {
+                alert('Статья удалена');
+                loadUserArticles();
+            } else {
+                alert(htmlEncode(data.error || 'Ошибка удаления'));
+            }
+        }
+
+        checkAuth();
+        loadUserArticles();
+    </script>
+</body>
+</html>

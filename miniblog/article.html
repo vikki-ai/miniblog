@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статья - Мини-блог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Мини-блог</a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <span id="auth-links"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <a href="index.html" class="back-link">← На главную</a>
+        <div id="article-content">
+            <p class="loading">Загрузка...</p>
+        </div>
+    </main>
+
+    <script>
+        // Получить ID статьи из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = urlParams.get('id');
+
+        // HTML Response Encode
+        function htmlEncode(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+            return String(text).replace(/[&<>"']/g, char => map[char]);
+        }
+
+        function setAuthLinks(authenticated) {
+            const authLinks = document.getElementById('auth-links');
+            authLinks.replaceChildren();
+
+            const makeLink = (href, text, id) => {
+                const a = document.createElement('a');
+                a.href = href;
+                a.textContent = text;
+                if (id) a.id = id;
+                return a;
+            };
+
+            if (authenticated) {
+                authLinks.append(
+                    makeLink('profile.html', 'Профиль'),
+                    makeLink('#', 'Выход', 'logout-btn')
+                );
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            } else {
+                authLinks.append(
+                    makeLink('login.html', 'Вход'),
+                    makeLink('register.html', 'Регистрация')
+                );
+            }
+        }
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('api/articles.php?action=check');
+                const data = await response.json();
+                setAuthLinks(data.authenticated);
+            } catch (err) {
+                setAuthLinks(false);
+            }
+        }
+
+        // Выход
+        async function logout(e) {
+            e.preventDefault();
+            await fetch('api/auth.php?action=logout');
+            window.location.href = 'index.html';
+        }
+
+        function createMessage(text, type = 'error') {
+            const p = document.createElement('p');
+            p.className = type;
+            p.textContent = text;
+            return p;
+        }
+
+        // Загрузка статьи
+        async function loadArticle() {
+            const container = document.getElementById('article-content');
+            container.replaceChildren();
+
+            if (!articleId) {
+                container.append(createMessage('ID статьи не указан'));
+                return;
+            }
+
+            let response;
+            try {
+                response = await fetch(`api/articles.php?id=${articleId}`);
+            } catch (err) {
+                container.append(createMessage(`Ошибка сети: ${err.message}`));
+                return;
+            }
+
+            let data;
+            try {
+                data = await response.json();
+            } catch (err) {
+                container.append(createMessage('Ошибка ответа сервера')); 
+                return;
+            }
+
+            if (!response.ok) {
+                const errorMsg = data.error ? htmlEncode(data.error) : 'Статья не найдена';
+                container.append(createMessage(errorMsg));
+                return;
+            }
+
+            const article = data;
+            const articleBlock = document.createElement('div');
+            articleBlock.className = 'article-full';
+
+            const title = document.createElement('h1');
+            title.textContent = article.title;
+
+            const meta = document.createElement('div');
+            meta.className = 'article-meta';
+            meta.innerHTML = `Автор: ${htmlEncode(article.username)} | Дата: ${new Date(article.created_at).toLocaleDateString('ru-RU', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            })}`;
+
+            const content = document.createElement('div');
+            content.className = 'article-content';
+            content.textContent = article.content;
+
+            articleBlock.append(title, meta, content);
+            container.append(articleBlock);
+        }
+
+        checkAuth();
+        loadArticle();
+    </script>
+</body>
+</html>
